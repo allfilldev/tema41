@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kepala</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#5A2A1C}a:hover{color:#241310}
+button,input{font:inherit}
+summary{list-style:none;cursor:pointer}details[open] .tegak{display:none}summary::-webkit-details-marker{display:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #5A2A1C;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 100%; color: #241310; font-family: 'Reddit Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.5; font-variant-numeric: tabular-nums">
+<header><div style="max-width: 1312px; margin: 0 auto; padding: 20px 64px; display: flex; align-items: center; justify-content: space-between"><a href="Beranda.dc.html" style="color: {{ c }}; text-decoration: none; font-size: 30px; font-weight: 800; letter-spacing: -0.04em">Kukus</a><nav aria-label="Utama" style="display: flex; align-items: center; gap: 40px"><a href="Paket.dc.html" style="color: {{ c }}; text-decoration: none; font-size: 18px; font-weight: 600; padding: 8px 0; border-bottom: 2px solid {{ paket }}">Paket</a><a href="Tentang.dc.html" style="color: {{ c }}; text-decoration: none; font-size: 18px; font-weight: 600; padding: 8px 0; border-bottom: 2px solid {{ tentang }}">Tentang</a><a href="https://wa.me/62895326422692?text=Halo%20Kukus%2C%20saya%20mau%20pesan%20dimsum.%0A%0APaket%3A%0ATanggal%20dan%20jam%20acara%3A%0AAlamat%20kirim%3A" target="_blank" rel="noopener" style="padding: 11px 24px; border-radius: 24px; border: 1px solid {{ c }}; color: {{ c }}; text-decoration: none; font-weight: 600; font-size: 17px">WhatsApp</a></nav></div></header>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone": {"editor": "enum", "options": ["terang", "foto"], "default": "terang"}, "active": {"editor": "enum", "options": ["", "paket", "tentang"], "default": ""}, "$preview":{"width":1440,"height":90}}'>
+class Component extends DCLogic { renderVals() { const f = this.props.tone === 'foto', a = this.props.active ?? ''; const g = (k) => (a === k ? 'currentColor' : 'transparent'); return { c: f ? '#FFFFFF' : '#241310', paket: g('paket'), tentang: g('tentang') }; } }
+</script>
+</body>
+</html>

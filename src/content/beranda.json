@@ -1,0 +1,207 @@
+{
+  "_petunjuk": [
+    "Semua teks Beranda ada di file ini. Ubah teks di sebelah kanan tanda titik dua, jangan ubah nama di sebelah kiri.",
+    "Kata dalam kurung kurawal seperti {menu}, {harga}, {jumlah} diisi otomatis oleh situs. Biarkan tetap ada, boleh dipindah posisinya.",
+    "Bagian header dan footer juga tampil di halaman Paket dan Tentang. Label header yang berakhiran Hp dipakai di layar HP, jadi buat sependek mungkin supaya muat satu baris.",
+    "Aturan isi: sapaan Anda, tanpa tanda seru, tanpa em dash. Harga ditulis angka penuh tanpa titik, misalnya 32000.",
+    "Jam buka, alamat, dan nomor WhatsApp ada di src/content/site.ts."
+  ],
+  "meta": {
+    "judul": "Kukus | Dimsum Enak di Semarang, Pesan Satuan",
+    "deskripsi": "Nikmati dimsum hangat mulai dari satu porsi. Tersedia juga paket dimsum beku dan paket untuk berbagai acara. Pesan praktis lewat WhatsApp."
+  },
+  "header": {
+    "menu": "Menu Dimsum",
+    "menuHp": "Menu",
+    "paket": "Paket",
+    "tentang": "Tentang Kami",
+    "tentangHp": "Tentang",
+    "whatsapp": "Pesan Sekarang"
+  },
+  "hero": {
+    "judulBaris": ["Dimsum hangat,", "mau satu box juga boleh."],
+    "pengantar": "Pilih dimsum favorit Anda, tentukan jumlahnya, lalu pesan langsung lewat WhatsApp. Praktis, tanpa harus pesan banyak.",
+    "tombol": "Lihat Menu",
+    "altFoto": "Kukusan bambu berisi aneka dimsum seperti siomay ayam, siomay mentai, lumpia kulit tahu, dan bakpao"
+  },
+  "menu": {
+    "judul": "Yuk, pilih dimsum favorit Anda",
+    "pengantar": "Lagi ingin ngemil atau cari teman makan? Ada berbagai pilihan dimsum yang bisa dipesan mulai dari satu box. Pilih sesuka Anda, tentukan jumlahnya, lalu kirim pesanan lewat WhatsApp.",
+    "daftar": [
+      {
+        "slug": "campur",
+        "nama": "Dimsum Campur",
+        "isi": "6 pcs: 2 siomay ayam, 2 hakau, 1 lumpia kulit tahu, 1 siomay mentai",
+        "harga": 32000,
+        "altFoto": "Box styrofoam berisi siomay ayam, hakau, lumpia kulit tahu, dan siomay mentai"
+      },
+      {
+        "slug": "siomay",
+        "nama": "Siomay Ayam",
+        "isi": "5 pcs",
+        "harga": 22000,
+        "altFoto": "Box styrofoam berisi lima siomay ayam"
+      },
+      {
+        "slug": "hakau",
+        "nama": "Hakau Udang",
+        "isi": "4 pcs",
+        "harga": 26000,
+        "altFoto": "Box styrofoam berisi empat hakau udang"
+      },
+      {
+        "slug": "mentai",
+        "nama": "Siomay Mentai",
+        "isi": "4 pcs",
+        "harga": 25000,
+        "altFoto": "Box styrofoam berisi empat siomay mentai"
+      },
+      {
+        "slug": "kulit-tahu",
+        "nama": "Lumpia Kulit Tahu",
+        "isi": "4 pcs",
+        "harga": 22000,
+        "altFoto": "Box styrofoam berisi empat lumpia kulit tahu"
+      },
+      {
+        "slug": "mercon",
+        "nama": "Siomay Mercon",
+        "isi": "4 pcs, pedas",
+        "harga": 24000,
+        "altFoto": "Box styrofoam berisi empat siomay mercon dengan sambal"
+      },
+      {
+        "slug": "ceker",
+        "nama": "Ceker Pedas",
+        "isi": "1 mangkuk",
+        "harga": 20000,
+        "altFoto": "Mangkuk styrofoam berisi ceker pedas"
+      },
+      {
+        "slug": "bakpao",
+        "nama": "Bakpao Ayam",
+        "isi": "2 pcs",
+        "harga": 16000,
+        "altFoto": "Box styrofoam berisi dua bakpao ayam"
+      }
+    ],
+    "kartu": {
+      "tombolTambah": "Tambah",
+      "tombolPesanTanpaJs": "Pesan",
+      "labelTambah": "Tambah {menu} ke pesanan",
+      "labelPesanTanpaJs": "Pesan {menu} lewat WhatsApp",
+      "labelKurangiSatu": "Kurangi {menu}",
+      "labelTambahSatu": "Tambah {menu}"
+    },
+    "panel": {
+      "judul": "Pesanan Anda",
+      "tutup": "Tutup",
+      "kosong": "Belum ada menu yang dipilih. Yuk, pilih dimsum favorit Anda terlebih dahulu.",
+      "hargaSatuan": "{harga} per box",
+      "total": "Total Pesanan",
+      "ongkir": "Ongkir dihitung terpisah",
+      "tombolKirim": "Lanjut Pesan via WhatsApp",
+      "catatan": "Admin kami akan membantu memastikan ketersediaan menu dan ongkir sebelum Anda melakukan pembayaran."
+    },
+    "barHp": {
+      "jumlahItem": "{jumlah} item",
+      "tombol": "Lihat Pesanan"
+    }
+  },
+  "pitaAcara": {
+    "judul": "Ada acara bareng keluarga atau teman?",
+    "ringkasan": "Kami juga menyediakan paket untuk arisan, rapat, syukuran, dan acara lainnya. Tersedia untuk {orangMin} sampai {orangMaks} orang, mulai {hargaMulai}. Pesan minimal sehari sebelumnya sebelum pukul 15.00.",
+    "chip": "{paket}, untuk {orang} orang",
+    "tombol": "Lihat Paket Acara"
+  },
+  "ulasan": {
+    "judul": "Cerita dari pelanggan kami",
+    "pengantar": "Mulai dari coba satu box, sampai akhirnya jadi langganan.",
+    "keteranganContoh": "Berikut contoh ulasan pelanggan.",
+    "tampilkanKeteranganContoh": true,
+    "labelBintang": "{bintang} dari 5 bintang",
+    "daftar": [
+      {
+        "nama": "Rina A.",
+        "waktu": "1 minggu lalu",
+        "bintang": 5,
+        "menu": "Dimsum Campur",
+        "teks": "Pesan jam 11 buat makan siang, jam 1 sudah sampai dan masih hangat. Siomaynya padat, hakaunya kulitnya tipis. Pas banget buat makan sendiri."
+      },
+      {
+        "nama": "Dimas P.",
+        "waktu": "2 minggu lalu",
+        "bintang": 5,
+        "menu": "Siomay Mercon",
+        "teks": "Pedasnya siomay mercon benar-benar terasa, tapi rasa ayamnya tetap dapet. Boxnya juga rapi, sausnya dipisah jadi nggak gampang lembek."
+      },
+      {
+        "nama": "Sari W.",
+        "waktu": "3 minggu lalu",
+        "bintang": 5,
+        "menu": "Bakpao Ayam",
+        "teks": "Bakpaonya lembut dan isiannya banyak. Anak saya sampai minta dibelikan lagi besoknya. Adminnya juga cepat kalau dihubungi lewat WhatsApp."
+      },
+      {
+        "nama": "Bagus H.",
+        "waktu": "1 bulan lalu",
+        "bintang": 4,
+        "menu": "Ceker Pedas",
+        "teks": "Cekernya empuk, bumbunya juga meresap. Memang ongkir ke Tembalang agak lumayan, tapi soal rasa cukup puas."
+      },
+      {
+        "nama": "Lusi K.",
+        "waktu": "1 bulan lalu",
+        "bintang": 5,
+        "menu": "Siomay Mentai",
+        "teks": "Saus mentainya creamy, bagian atasnya sedikit smoky. Enak banget. Harganya juga masih masuk akal untuk porsi seperti ini."
+      },
+      {
+        "nama": "Andre T.",
+        "waktu": "2 bulan lalu",
+        "bintang": 5,
+        "menu": "Hakau Udang",
+        "teks": "Udangnya terasa utuh, bukan sekadar udang cincang. Jarang nemu hakau seperti ini di Banyumanik dengan harga yang masih terjangkau."
+      },
+      {
+        "nama": "Maya S.",
+        "waktu": "2 bulan lalu",
+        "bintang": 5,
+        "menu": "Lumpia Kulit Tahu",
+        "teks": "Sering pesan buat bekal ke kantor. Satu box cukup mengenyangkan, pesanannya juga gampang. Tinggal pilih menu dan kirim lewat WhatsApp."
+      },
+      {
+        "nama": "Yoga R.",
+        "waktu": "3 bulan lalu",
+        "bintang": 5,
+        "menu": "Dimsum Campur",
+        "teks": "Awalnya cuma coba satu box, sekarang malah jadi langganan tiap minggu. Rasanya konsisten dan selalu datang sesuai jam yang diminta."
+      }
+    ]
+  },
+  "penutup": {
+    "judul": "Lagi pengin dimsum? Yuk, pesan sekarang.",
+    "teks": "Melayani pengantaran di sekitar Banyumanik. Dapur tutup setiap hari Senin.",
+    "tombol": "Pesan via WhatsApp"
+  },
+  "footer": {
+    "judulAdmin": "Admin Kami",
+    "judulDapur": "Dapur & Pengantaran",
+    "judulWhatsapp": "Hubungi Kami",
+    "judulAlamat": "Lokasi Dapur",
+    "catatan": "Nama brand, menu, dan harga yang ditampilkan merupakan contoh."
+  },
+  "pesanWhatsApp": {
+    "_petunjuk": "Teks pesan yang terisi otomatis saat pengunjung menekan tombol WhatsApp. Satu baris di daftar = satu baris di pesan.",
+    "keranjang": {
+      "pembuka": "Halo Kukus, saya mau pesan beberapa menu berikut:",
+      "barisMenu": "- {jumlah} {menu} ({harga})",
+      "total": "Total pesanan: {total} (belum termasuk ongkir)",
+      "isian": ["Nama:", "Alamat pengantaran:", "Waktu pengantaran:"]
+    },
+    "satuMenu": {
+      "pembuka": "Halo Kukus, saya mau pesan 1 {menu}.",
+      "isian": ["Nama:", "Alamat pengantaran:", "Waktu pengantaran:"]
+    }
+  }
+}

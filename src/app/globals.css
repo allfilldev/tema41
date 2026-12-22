@@ -1,0 +1,411 @@
+@import 'tailwindcss';
+
+/* Token PRD 6.1. Udang hanya untuk isian tombol utama, tidak pernah untuk teks. */
+@theme {
+  --color-kecap: #241310;
+  --color-udang: #ff9895;
+  --color-udang-tua: #ff827e;
+  --color-udang-tipis: #ffefee;
+  --color-tautan: #5a2a1c;
+  --color-redup: #5f5350;
+  --color-redup-gelap: #d9cfcc;
+  /* Harus persis #F3F4F6: latar foto produk disamakan dengan warna ini. */
+  --color-abu: #f3f4f6;
+  --color-garis: #e3e4e8;
+  --color-garis-gelap: #5b4743;
+
+  --font-sans: var(--font-reddit), system-ui, sans-serif;
+
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+}
+
+/* Skala tipografi PRD 6.2: nilai HP di 390 px, nilai desktop di 1440 px, clamp di antaranya. */
+@utility t-h1 {
+  font-size: clamp(42px, calc(29.37px + 3.238vw), 76px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+@utility t-h2 {
+  font-size: clamp(32px, calc(24.57px + 1.905vw), 52px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility t-h2-besar {
+  font-size: clamp(36px, calc(25.6px + 2.667vw), 64px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility t-h2-penutup {
+  font-size: clamp(30px, calc(24.8px + 1.333vw), 44px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility t-paket {
+  font-size: clamp(22px, calc(21.26px + 0.19vw), 24px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@utility t-harga {
+  font-size: clamp(20px, calc(19.26px + 0.19vw), 22px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+@utility t-isi {
+  font-size: clamp(16px, calc(15.26px + 0.19vw), 18px);
+  line-height: 1.5;
+}
+@utility t-pengantar {
+  font-size: clamp(17px, calc(15.89px + 0.286vw), 20px);
+  line-height: 1.5;
+}
+
+/* Jarak section PRD 6.3: 64 px di HP, 88 px di desktop. */
+@utility py-section {
+  padding-block: clamp(64px, calc(55.09px + 2.286vw), 88px);
+}
+@utility pt-section {
+  padding-top: clamp(64px, calc(55.09px + 2.286vw), 88px);
+}
+@utility pb-section {
+  padding-bottom: clamp(64px, calc(55.09px + 2.286vw), 88px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-kecap);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  a {
+    color: var(--color-tautan);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  a:hover {
+    color: var(--color-kecap);
+  }
+  [id] {
+    scroll-margin-top: 24px;
+  }
+
+  /* Garis fokus: tautan di latar terang, putih di latar gelap atau di atas foto. */
+  :focus-visible {
+    outline: 3px solid var(--color-tautan);
+    outline-offset: 3px;
+  }
+  .gelap :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+/* Logo All Fill Dev sebagai mask, warna mengikuti currentColor. */
+.afd-logo-mark {
+  display: block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url('/brand/allfilldev-logo.webp') center / contain no-repeat;
+  mask: url('/brand/allfilldev-logo.webp') center / contain no-repeat;
+}
+
+/* ShowcaseCTA (disalin dari tema showcase lain). */
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.25, 1.6);
+    opacity: 0;
+  }
+}
+.wa-ring {
+  animation: wa-ring 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .wa-ring {
+    display: none;
+  }
+}
+
+/* ---------- Hero: satu momen gerak saat dimuat (docs/design-plan.md) ---------- */
+
+/* Serat meja: noise sangat halus supaya bidang kecap tidak polos. Bukan gradient. */
+.hero-serat {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.04' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Uap tidak ada sama sekali tanpa animasi. */
+.uap {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Baris judul naik dari balik tirai, stagger 80 ms. */
+  .hero-baris {
+    animation: hero-naik 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  /* Kukusan diletakkan sambil berputar, spring (bounce sekitar 0,35). */
+  .hero-kukusan {
+    transform-origin: 50% 50%;
+    animation: hero-letak 750ms
+      linear(0, 0.053, 0.184, 0.355, 0.535, 0.705, 0.85, 0.964, 1.045, 1.096, 1.121, 1.126, 1.117, 1.099, 1.077, 1.054, 1.033, 1.016, 1.002, 0.993, 0.987, 0.984, 0.984, 0.986, 1)
+      100ms both;
+  }
+
+  /* Kalimat dan tombol. */
+  .hero-sekunder {
+    animation: hero-muncul 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(450ms + var(--i, 0) * 70ms);
+  }
+
+  /* Uap naik sekali lalu hilang. Selesai sebelum 5 detik, jadi tidak perlu tombol jeda (WCAG 2.2.2). */
+  .uap {
+    display: block;
+  }
+  .uap-gumpal {
+    opacity: 0;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.18) 55%, rgb(255 255 255 / 0));
+    animation: hero-uap 2400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(800ms + var(--i, 0) * 350ms);
+  }
+}
+
+@keyframes hero-naik {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes hero-letak {
+  from {
+    transform: rotate(-120deg) scale(0.6);
+  }
+}
+@keyframes hero-muncul {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes hero-uap {
+  0% {
+    opacity: 0;
+    transform: translateY(20%) scale(0.7);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70%) scale(1.6);
+  }
+}
+
+/* ---------- Gerak ringan saat masuk layar (docs/design-plan.md, "Tambahan") ----------
+   Kelas `gerak` dipasang oleh GerakMuncul (JS) hanya bila reduced motion tidak aktif;
+   `tampil` ditambahkan saat elemen masuk layar. Tanpa JS, semua tampil diam.
+   --i memberi jeda berurutan untuk item sejajar dalam grid. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Transisi hanya saat muncul; menyembunyikan di awal terjadi seketika. */
+  .gerak [data-muncul].tampil {
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .gerak [data-muncul]:not(.tampil) {
+    opacity: 0;
+  }
+  .gerak [data-muncul='naik']:not(.tampil) {
+    transform: translateY(28px);
+  }
+  .gerak [data-muncul='foto']:not(.tampil) {
+    transform: translateY(36px) scale(0.97);
+  }
+  .gerak [data-muncul='pop']:not(.tampil) {
+    transform: translateY(16px) scale(0.9);
+  }
+  .gerak [data-muncul='putar'].tampil {
+    transition-duration: 500ms, 800ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), linear(0, 0.053, 0.184, 0.355, 0.535, 0.705, 0.85, 0.964, 1.045, 1.096, 1.121, 1.126, 1.117, 1.099, 1.077, 1.054, 1.033, 1.016, 1.002, 0.993, 0.987, 0.984, 0.984, 0.986, 1);
+  }
+  .gerak [data-muncul='putar']:not(.tampil) {
+    transform: rotate(-40deg) scale(0.85);
+  }
+  .gerak [data-muncul='pin'] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .gerak [data-muncul='pin'].tampil {
+    transition-delay: 250ms;
+    transition-duration: 300ms, 700ms;
+    transition-timing-function: ease-out, linear(0, 0.053, 0.184, 0.355, 0.535, 0.705, 0.85, 0.964, 1.045, 1.096, 1.121, 1.126, 1.117, 1.099, 1.077, 1.054, 1.033, 1.016, 1.002, 0.993, 0.987, 0.984, 0.984, 0.986, 1);
+  }
+  .gerak [data-muncul='pin']:not(.tampil) {
+    transform: translateY(-40px);
+  }
+}
+
+/* ---------- Menu per porsi dan keranjang mini (docs/design-plan.md, "Rombak Beranda") ---------- */
+
+/* Tanpa JavaScript: link WhatsApp per menu. Dengan JavaScript: tombol Tambah, stepper, panel. */
+.tanpa-js {
+  display: flex;
+}
+.js .tanpa-js {
+  display: none;
+}
+html:not(.js) .dengan-js {
+  display: none !important;
+}
+
+/* Bar pesanan HP: tersembunyi sampai ada item. */
+.bar-pesanan {
+  transform: translateY(110%);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bar-pesanan[data-tampil='true'] {
+  transform: none;
+}
+/* Tombol WhatsApp tema naik di atas bar pesanan. */
+.showcase-cta {
+  transition: bottom 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 1023.98px) {
+  html:has(.bar-pesanan[data-tampil='true']) .showcase-cta {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  html:has(.bar-pesanan[data-tampil='true']) footer {
+    padding-bottom: calc(168px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Panel pesanan HP: <dialog> naik dari bawah. */
+.panel-hp {
+  margin-top: auto;
+}
+.panel-hp[open] {
+  animation: panel-naik 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .angka-pop {
+    animation: angka-pop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .baris-masuk {
+    animation: baris-masuk 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-pesanan,
+  .showcase-cta {
+    transition: none;
+  }
+  .panel-hp[open] {
+    animation: none;
+  }
+}
+
+@keyframes angka-pop {
+  from {
+    transform: scale(1.5);
+  }
+}
+@keyframes baris-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes panel-naik {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Ulasan berjalan dari kanan ke kiri ---------- */
+.ulasan-bingkai {
+  /* Tepi memudar: tanda deret berlanjut di luar layar. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.ulasan-jalur {
+  padding-inline: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ulasan-jalur {
+    padding-inline: 0;
+    animation: ulasan-jalan var(--durasi, 56s) linear infinite;
+  }
+  /* Berhenti saat di-hover (di layar sentuh: setelah kartu disentuh) atau saat fokus keyboard di dalamnya. */
+  .ulasan-bingkai:hover .ulasan-jalur,
+  .ulasan-bingkai:focus-within .ulasan-jalur {
+    animation-play-state: paused;
+  }
+}
+/* Reduced motion: deret digeser manual, tanpa salinan. */
+@media (prefers-reduced-motion: reduce) {
+  .ulasan-bingkai {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ulasan-jalur > li {
+    scroll-snap-align: start;
+  }
+  .ulasan-salinan {
+    display: none !important;
+  }
+}
+
+@keyframes ulasan-jalan {
+  to {
+    /* Setengah jalur = satu daftar penuh, termasuk setengah jarak antar kartu. */
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+@media (min-width: 768px) {
+  @keyframes ulasan-jalan {
+    to {
+      transform: translateX(calc(-50% - 10px));
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kepala</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#5A2A1C}a:hover{color:#241310}
+button,input{font:inherit}
+summary{list-style:none;cursor:pointer}details[open] .tegak{display:none}summary::-webkit-details-marker{display:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #5A2A1C;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 390px; color: #241310; font-family: 'Reddit Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums">
+<header><div style="max-width: 1312px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between"><a href="Beranda-HP.dc.html" style="color: {{ c }}; text-decoration: none; font-size: 26px; font-weight: 800; letter-spacing: -0.04em">Kukus</a><nav aria-label="Utama" style="display: flex; align-items: center; gap: 24px"><a href="Paket-HP.dc.html" style="color: {{ c }}; text-decoration: none; font-size: 16px; font-weight: 600; padding: 12px 0 8px; border-bottom: 2px solid {{ paket }}">Paket</a><a href="Tentang-HP.dc.html" style="color: {{ c }}; text-decoration: none; font-size: 16px; font-weight: 600; padding: 12px 0 8px; border-bottom: 2px solid {{ tentang }}">Tentang</a></nav></div></header>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone": {"editor": "enum", "options": ["terang", "foto"], "default": "terang"}, "active": {"editor": "enum", "options": ["", "paket", "tentang"], "default": ""}, "$preview":{"width":390,"height":62}}'>
+class Component extends DCLogic { renderVals() { const f = this.props.tone === 'foto', a = this.props.active ?? ''; const g = (k) => (a === k ? 'currentColor' : 'transparent'); return { c: f ? '#FFFFFF' : '#241310', paket: g('paket'), tentang: g('tentang') }; } }
+</script>
+</body>
+</html>

@@ -170,6 +170,25 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.04' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Pola doodle dimsum. Ubin 1360x1530 hanya diulang ke samping (vertikal tidak tersambung),
+   jadi lebar ubin dipilih supaya tingginya selalu melebihi tinggi hero. */
+.hero-pola {
+  background: url('/images/hero/pola.svg') repeat-x 0 0 / 780px auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgb(0 0 0 / 0.3) 75%);
+  mask-image: linear-gradient(to bottom, #000 40%, rgb(0 0 0 / 0.3) 75%);
+}
+@media (min-width: 768px) {
+  .hero-pola {
+    background-size: 900px auto;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-pola {
+    -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.35) 36%, #000 60%);
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.35) 36%, #000 60%);
+  }
+}
+
 /* Uap tidak ada sama sekali tanpa animasi. */
 .uap {
   display: none;

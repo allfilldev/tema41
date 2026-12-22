@@ -17,6 +17,7 @@ Total **9 gambar wajib dalam 2 prompt**, ditambah **10 gambar opsional dalam 2 p
 | 3 | 16:9 | Paket Beku di mika plastik | 5 | Ya, foto varian yang sudah ada | Opsional |
 | 4 | 16:9 | Paket Acara di styrofoam dan plastik | 5 | Ya, foto varian yang sudah ada | Opsional |
 | 5 | 16:9 | Latar pita "Paket Acara" di Beranda (gelap) | 1 + 1 cadangan | Ya, foto varian yang sudah ada | Selesai (opsi A), terpasang di `public/images/acara/latar.webp` |
+| 6 | 16:9 | Pola doodle dimsum untuk latar hero | 1 | Tidak | Selesai, dilacak jadi vektor `public/images/hero/pola.svg` |
 
 Prompt 3 dan 4 mengganti foto lama yang masih memakai kotak kraft. Tanpa keduanya, situs tetap jalan, tetapi kemasan di `/paket` tidak sama dengan kemasan di Beranda.
 
@@ -198,3 +199,27 @@ RULES: no text, letters, logos, signatures or watermarks anywhere; no other obje
 ```
 
 Simpan hasilnya di `_assets/kukus/acara/` dan kirim ke Claude. Pemotongan, pemudaran tepi ke warna kecap, dan konversi webp dikerjakan Claude, lalu ornamen SVG dihapus.
+
+## Prompt 6 · Rasio 16:9 · Pola doodle dimsum untuk latar hero
+
+Latar hero Beranda berwarna kecap #241310 dan terasa polos. Pola ini dipasang redup di belakang kukusan, dipudarkan di area judul supaya teks tetap terbaca. Dibuat sebagai satu gambar lebar (bukan ubin kecil), karena Flow sering gagal membuat ubin yang tersambung mulus.
+
+| No | File | Dipakai di | Ukuran akhir |
+| --- | --- | --- | --- |
+| 01 | hero/pola.webp | Latar hero Beranda, desktop dan HP | 2400 × 1350 |
+
+**Yang perlu dicek:** semua ikon berwarna sama (cokelat redup), tidak ada warna lain; tidak ada tulisan atau logo; ikon tersebar merata sampai ke tepi tanpa area kosong besar; garis tidak terlalu tebal.
+
+```text
+Create 1 illustration.
+
+SUBJECT: a hand-drawn doodle pattern about dim sum, filling the whole image evenly from edge to edge. Small icons scattered with generous, even spacing and gentle random rotation: open-top siomay with frilled edges, crescent hakau with pleats, round bakpao with twisted pleats, tofu skin rolls, a round bamboo steamer seen from above, a bamboo steamer seen from the side with its lid, a pair of chopsticks, a small sauce dish, a red chili drawn only as an outline, a small teacup, a takeaway food box, small wavy steam swirls and tiny dots and sparkles as fillers between the icons. About 40 to 60 icons in total, each roughly the same small size.
+
+STYLE: simple single-weight line drawing with slightly uneven, friendly hand-drawn strokes, like a doodle in a notebook; no shading, no fills, no gradients, no shadows. All lines in one muted warm brown, exact color #5B4743. Flat solid deep dark brown background, exact color #241310, filling the whole image.
+COMPOSITION RULES: landscape 16:9; the pattern density is the same everywhere, including all four edges and corners; no single icon is larger or more detailed than the others; no focal point.
+RULES: only the single line color on the background, no other colors; no text, letters, numbers, logos, signatures or watermarks anywhere.
+```
+
+Simpan di `_assets/kukus/hero/` dan kirim ke Claude. Penyesuaian warna ke #241310, pemudaran di area judul, dan konversi webp dikerjakan Claude.
+
+**Hasil Prompt 6:** gambar Flow berisi dua salinan identik berdampingan (periode 1360 px), jadi separuh kiri dilacak menjadi SVG dengan potrace (diperbesar 2x, ambang kecerahan 52) dan dipakai sebagai ubin yang diulang ke samping. File `public/images/hero/pola.svg`, 129 KB (sekitar 50 KB setelah gzip), warna garis #5B4743.

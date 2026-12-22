@@ -378,7 +378,7 @@ Teks di bawah adalah teks final dari canvas.
 
 | No  | Section                                | Isi |
 | --- | -------------------------------------- | --- |
-| 1   | Hero                                   | Kukusan berputar dan uap (9.3). H1 "Dimsum hangat, mulai satu porsi." Teks "Pilih menunya, atur jumlahnya, lalu kirim pesanan ke WhatsApp." Tombol "Pilih menu" ke `#menu` |
+| 1   | Hero                                   | Kukusan berputar dan uap (9.3). Latar pola doodle dimsum SVG (`hero/pola.svg`), dipudarkan di area judul. H1 "Dimsum hangat, mulai satu porsi." Teks "Pilih menunya, atur jumlahnya, lalu kirim pesanan ke WhatsApp." Tombol "Pilih menu" ke `#menu` |
 | 2   | Pilih menunya, `id="menu"`             | Latar abu. 8 porsi siap santap (foto box transparan). Paket Beku tidak di Beranda, hanya di `/paket#beku` (permintaan Alan). Kartu: foto, nama, isi, harga, tombol "Tambah" lalu stepper. Panel "Pesananmu" (lihat 9.4) |
 | 3   | Pita Paket Acara                       | Latar kecap dengan foto `acara/latar.webp` (tampah dan box styrofoam, Prompt 5 opsi A): ≥ 1280 px di kanan dengan gradasi kecap dari kiri; di bawah 1280 px sebagai pita gambar di bawah tombol. Foto dekoratif (`alt=""`). Ringkasan dihitung dari `paket.ts` ("Paket untuk 5 sampai 25 orang, mulai Rp85.000."), chip per paket ke `/paket#acara`, tombol "Lihat paket acara" ke `/paket` |
 | 4   | Kata pelanggan, `id="ulasan"`          | 8 contoh ulasan (avatar inisial, nama, waktu, bintang, menu, teks) berjalan dari kanan ke kiri. Berhenti saat hover (di HP saat kartu disentuh) atau saat fokus keyboard di dalamnya. Tanpa tombol jeda (permintaan Alan; catatan: WCAG 2.2.2 menyarankan tombol jeda untuk gerak otomatis lebih dari 5 detik). Reduced motion: deret digeser manual |

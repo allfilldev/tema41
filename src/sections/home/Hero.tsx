@@ -16,6 +16,8 @@ export function Hero() {
   return (
     <section className="gelap relative isolate overflow-hidden bg-kecap text-white lg:h-[760px]">
       <div aria-hidden="true" className="hero-serat absolute inset-0 -z-10" />
+      {/* Pola doodle dimsum (SVG), dipudarkan di area judul supaya teks tetap terbaca. */}
+      <div aria-hidden="true" className="hero-pola absolute inset-0 -z-10" />
 
       {/* Panggung kukusan. HP dan tablet: kukusan utuh di atas teks. Desktop: di kanan, terpotong bawah. */}
       <div className="relative h-[calc(min(92vw,420px)+80px)] md:h-[560px] lg:absolute lg:inset-0 lg:h-auto">
